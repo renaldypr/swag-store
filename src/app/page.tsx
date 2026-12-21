@@ -4,6 +4,8 @@ import Link from "next/link";
 import { TriangleLogo } from "@/components/icons";
 import { ProductGrid } from "@/components/product-card";
 import { getFeaturedProducts } from "@/lib/products";
+import { Suspense } from "react";
+import { PromoBanner, PromoBannerSkeleton } from "@/components/promo-banner";
 
 export const metadata: Metadata = {
   title: { absolute: "Vercel Swag Store — Gear for people who ship" },
@@ -20,6 +22,10 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <Suspense fallback={<PromoBannerSkeleton />}>
+        <PromoBanner />
+      </Suspense>
+
       <Hero />
 
       <FeaturedProducts />

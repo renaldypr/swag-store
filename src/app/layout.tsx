@@ -20,8 +20,6 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "http://localhost:3000";
 
-// Default metadata inherited by every page. Pages override `title` (which is
-// slotted into the template) and extend `openGraph` with their own values.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {

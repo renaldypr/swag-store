@@ -3,11 +3,6 @@ import Link from "next/link";
 
 import { TriangleLogo } from "./icons";
 
-/**
- * With Cache Components, reading the current time during prerender is treated
- * as dynamic. Caching the year lets the footer stay in the static shell; the
- * 'days' profile makes sure it rolls over shortly after New Year.
- */
 async function CurrentYear() {
   "use cache";
   cacheLife("days");

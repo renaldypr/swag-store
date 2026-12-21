@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { formatPrice } from "@/lib/format";
-import { getAllProducts, getProduct } from "@/lib/products";
+import { getAllProducts, getProduct, getStock } from "@/lib/products";
+import { Product } from "@/lib/types";
+import { AddToCartForm } from "@/components/add-to-cart-form";
 
 type Params = PageProps<"/products/[slug]">["params"];
 
@@ -92,7 +94,59 @@ async function ProductDetails({ params }: { params: Params }) {
         <p className="mt-6 leading-relaxed text-pretty text-neutral-600">
           {product.description}
         </p>
+
+        <div className="mt-8 border-t border-neutral-200 pt-8">
+          <Suspense fallback={<PurchaseSkeleton />}>
+            <ProductPurchase product={product} />
+          </Suspense>
+        </div>
       </div>
+    </div>
+  );
+}
+
+async function ProductPurchase({ product }: { product: Product }) {
+  const stock = await getStock(product.id); // uncached, real-time
+
+  return (
+    <div className="space-y-6">
+      <StockIndicator stock={stock.stock} lowStock={stock.lowStock} />
+      <AddToCartForm productId={product.id} stock={stock.stock} />
+    </div>
+  );
+}
+
+function StockIndicator({
+  stock,
+  lowStock,
+}: {
+  stock: number;
+  lowStock: boolean;
+}) {
+  const [dot, label] =
+    stock <= 0
+      ? ["bg-red-500", "Out of stock"]
+      : lowStock
+        ? ["bg-amber-500", `Only ${stock} left — order soon`]
+        : ["bg-green-500", `In stock · ${stock} available`];
+
+  return (
+    <p className="flex items-center gap-2 text-sm font-medium text-neutral-700">
+      <span className={`size-2 rounded-full ${dot}`} aria-hidden="true" />
+      {label}
+    </p>
+  );
+}
+
+function PurchaseSkeleton() {
+  return (
+    <div aria-hidden="true" className="space-y-6">
+      <div className="h-5 w-40 animate-pulse rounded bg-neutral-100" />
+      <div className="space-y-2">
+        <div className="h-4 w-16 animate-pulse rounded bg-neutral-100" />
+        <div className="h-10 w-32 animate-pulse rounded-full bg-neutral-100" />
+      </div>
+      <div className="h-12 w-full animate-pulse rounded-full bg-neutral-100 sm:w-56" />
     </div>
   );
 }

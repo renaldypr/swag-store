@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { TriangleLogo } from "./icons";
 
@@ -7,7 +8,7 @@ const navLinks = [
   { href: "/search", label: "Search" },
 ] as const;
 
-export function Header() {
+export function Header({ cartSlot }: { cartSlot: ReactNode }) {
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -27,6 +28,7 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+          {cartSlot}
         </nav>
       </div>
     </header>

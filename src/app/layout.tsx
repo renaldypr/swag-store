@@ -5,6 +5,8 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 
 import "./globals.css";
+import { Suspense } from "react";
+import { CartBadge, CartLink } from "@/components/cart-badge";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -58,7 +60,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
-        <Header />
+        <Header
+          cartSlot={
+            <Suspense fallback={<CartLink count={null} />}>
+              <CartBadge />
+            </Suspense>
+          }
+        />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

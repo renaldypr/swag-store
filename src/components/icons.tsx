@@ -20,8 +20,9 @@ export function CartIcon(props: SVGProps<SVGSVGElement>) {
       aria-hidden="true"
       {...props}
     >
-      <path d="M6 7h12l-1 13H7L6 7Z" />
-      <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+      <path d="M2.5 3.5h2.1a1 1 0 0 1 .98.8l2.02 10.1a2 2 0 0 0 1.96 1.6h8.2a2 2 0 0 0 1.95-1.57L21.5 6.5H6.02" />
+      <circle cx="9.75" cy="20" r="1.25" fill="currentColor" stroke="none" />
+      <circle cx="17.5" cy="20" r="1.25" fill="currentColor" stroke="none" />
     </svg>
   );
 }
